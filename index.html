@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COD Tactical Grade System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Orbitron',sans-serif;
+    min-height:100vh;
+    padding:20px;
+    background:radial-gradient(circle at center,#0a0a0a,#000000);
+    display:flex;
+    justify-content:center;
+    color:#00ffcc;
+}
+
+/* CONTAINER */
+.container{
+    width:95%;
+    max-width:1100px;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(0,0,0,0.85);
+    border:2px solid #00ffcc;
+    box-shadow:0 0 20px #00ffcc;
+}
+
+/* TITLE */
+header{
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    letter-spacing:2px;
+    text-shadow:0 0 10px #00ffcc;
+    color:#00ffcc;
+}
+
+/* ALERT */
+#alertBox{
+    display:none;
+    margin:10px 0;
+    padding:10px;
+    border-radius:10px;
+    font-weight:bold;
+    text-align:center;
+    border:1px solid #00ffcc;
+    background:#111;
+    color:#00ffcc;
+}
+
+/* ADD BUTTON */
+.add-btn{
+    width:100%;
+    padding:12px;
+    border:2px solid #00ffcc;
+    background:transparent;
+    color:#00ffcc;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:15px;
+    transition:0.3s;
+    letter-spacing:1px;
+}
+
+.add-btn:hover{
+    background:#00ffcc;
+    color:black;
+    box-shadow:0 0 15px #00ffcc;
+}
+
+/* TABLE WRAPPER */
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    min-width:850px;
+    border-collapse:separate;
+    border-spacing:10px;
+}
+
+/* CELLS */
+th,td{
+    padding:10px;
+    text-align:center;
+    border-radius:10px;
+    background:#111;
+    border:1px solid #00ffcc;
+    color:#00ffcc;
+}
+
+/* HEADER */
+th{
+    background:#000;
+    position:sticky;
+    top:0;
+    text-shadow:0 0 8px #00ffcc;
+}
+
+/* NAME INPUT */
+.name{
+    width:140px;
+    border:none;
+    padding:8px;
+    text-align:center;
+    background:#111;
+    color:#00ffcc;
+    border:1px solid #00ffcc;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* MULTIPLE INPUTS */
+.row-inputs{
+    display:flex;
+    gap:5px;
+    justify-content:center;
+}
+
+.row-inputs input{
+    width:55px;
+    height:35px;
+    border:none;
+    text-align:center;
+    background:#111;
+    color:#00ffcc;
+    border:1px solid #00ffcc;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* TOTAL ITEMS INPUT */
+.over-input{
+    width:60px;
+    height:35px;
+    border:none;
+    text-align:center;
+    background:#111;
+    color:#00ffcc;
+    border:1px solid #00ffcc;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* PASS FAIL COLORS */
+.pass-row td{
+    background:rgba(0,255,170,0.12);
+}
+
+.fail-row td{
+    background:rgba(255,0,0,0.12);
+}
+
+/* SMALL BUTTONS */
+.small-btn{
+    border:1px solid #00ffcc;
+    background:transparent;
+    color:#00ffcc;
+    padding:2px 6px;
+    cursor:pointer;
+    font-size:12px;
+    transition:0.3s;
+}
+
+.small-btn:hover{
+    background:#00ffcc;
+    color:black;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+    border:1px solid red;
+    background:transparent;
+    color:red;
+    padding:5px 10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.delete-btn:hover{
+    background:red;
+    color:white;
+}
+
+/* RESULT */
+.result{
+    font-weight:bold;
+    text-shadow:0 0 8px #00ffcc;
+}
+
+/* FOOTER */
+.footer-text{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+    color:#00ffaa;
+    text-shadow:0 0 10px #00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>TACTICAL GRADE SYSTEM</h1>
+</header>
+
+<div id="alertBox"></div>
+
+<button class="add-btn" onclick="addRow()">➕ ADD OPERATOR</button>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Operator</th>
+
+<th>
+Quiz
+<button class="small-btn" onclick="addCol('quiz')">+</button>
+<button class="small-btn" onclick="removeCol('quiz')">-</button>
+</th>
+
+<th>
+Laboratory
+<button class="small-btn" onclick="addCol('lab')">+</button>
+<button class="small-btn" onclick="removeCol('lab')">-</button>
+</th>
+
+<th>
+Assignment
+<button class="small-btn" onclick="addCol('assign')">+</button>
+<button class="small-btn" onclick="removeCol('assign')">-</button>
+</th>
+
+<th>Attendance</th>
+<th>Exam</th>
+
+<th>Final Score</th>
+<th>X</th>
+
+</tr>
+
+</thead>
+
+<tbody id="body">
+
+<tr>
+
+<td>Total Items</td>
+
+<td>
+<input id="qOver" class="over-input" value="100" oninput="compute()">
+</td>
+
+<td>
+<input id="lOver" class="over-input" value="100" oninput="compute()">
+</td>
+
+<td>
+<input id="aOver" class="over-input" value="100" oninput="compute()">
+</td>
+
+<td>
+<input id="atOver" class="over-input" value="100" oninput="compute()">
+</td>
+
+<td>
+<input id="eOver" class="over-input" value="100" oninput="compute()">
+</td>
+
+<td>-</td>
+<td>-</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer-text">
+⚡ COD FUTURISTIC GRADE CALCULATOR ⚡
+</div>
+
+</div>
+
+<script>
+
+let structure={
+    quiz:1,
+    lab:1,
+    assign:1
+};
+
+function showAlert(msg){
+
+    let box=document.getElementById("alertBox");
+
+    box.style.display="block";
+    box.innerText=msg;
+
+    setTimeout(()=>{
+        box.style.display="none";
+    },3000);
+}
+
+function input(){
+    return `<input type="number" oninput="limit(this);compute()">`;
+}
+
+function limit(i){
+
+    if(i.value.length>3){
+        i.value=i.value.slice(0,3);
+    }
+
+    if(+i.value>100){
+        i.value=100;
+        showAlert("MAXIMUM VALUE IS 100");
+    }
+}
+
+function create(type){
+
+    let html=`<div class="row-inputs">`;
+
+    for(let i=0;i<structure[type];i++){
+        html+=input();
+    }
+
+    html+=`</div>`;
+
+    return html;
+}
+
+function addRow(){
+
+    let row=document.createElement("tr");
+
+    row.innerHTML=`
+
+    <td>
+        <input class="name" placeholder="Operator Name">
+    </td>
+
+    <td class="quiz">
+        ${create('quiz')}
+    </td>
+
+    <td class="lab">
+        ${create('lab')}
+    </td>
+
+    <td class="assign">
+        ${create('assign')}
+    </td>
+
+    <td class="attend">
+        <div class="row-inputs">
+            <input type="number" oninput="limit(this);compute()">
+        </div>
+    </td>
+
+    <td class="exam">
+        <div class="row-inputs">
+            <input type="number" oninput="limit(this);compute()">
+        </div>
+    </td>
+
+    <td class="result">0</td>
+
+    <td>
+        <button class="delete-btn"
+        onclick="this.closest('tr').remove();compute()">
+        X
+        </button>
+    </td>
+
+    `;
+
+    body.appendChild(row);
+}
+
+function addCol(type){
+
+    structure[type]++;
+
+    document.querySelectorAll("."+type).forEach(cell=>{
+
+        cell.querySelector(".row-inputs")
+        .insertAdjacentHTML("beforeend",input());
+
+    });
+
+    compute();
+}
+
+function removeCol(type){
+
+    if(structure[type]<=1){
+
+        showAlert("MINIMUM 1 COLUMN REQUIRED");
+
+        return;
+    }
+
+    structure[type]--;
+
+    document.querySelectorAll("."+type).forEach(cell=>{
+
+        let inputs=cell.querySelectorAll("input");
+
+        if(inputs.length){
+            inputs[inputs.length-1].remove();
+        }
+
+    });
+
+    compute();
+}
+
+function compute(){
+
+    let rows=document.querySelectorAll("#body tr");
+
+    let blank=false;
+
+    rows.forEach((r,i)=>{
+
+        if(i===0) return;
+
+        let all=r.querySelectorAll("input");
+
+        all.forEach(x=>{
+            if(x.value===""){
+                blank=true;
+            }
+        });
+
+        // GET TOTAL SCORES
+        let get=(cls)=>{
+
+            let sum=0;
+
+            r.querySelectorAll("."+cls+" input").forEach(x=>{
+                sum+=+x.value||0;
+            });
+
+            return sum;
+        };
+
+        let quiz=get("quiz");
+        let lab=get("lab");
+        let assign=get("assign");
+        let attend=get("attend");
+        let exam=get("exam");
+
+        // GET TOTAL ITEMS
+        let qOver=+document.getElementById("qOver").value||100;
+        let lOver=+document.getElementById("lOver").value||100;
+        let aOver=+document.getElementById("aOver").value||100;
+        let atOver=+document.getElementById("atOver").value||100;
+        let eOver=+document.getElementById("eOver").value||100;
+
+        // CONVERT TO PERCENT
+        let qPercent=(quiz/qOver)*100;
+        let lPercent=(lab/lOver)*100;
+        let aPercent=(assign/aOver)*100;
+        let atPercent=(attend/atOver)*100;
+        let ePercent=(exam/eOver)*100;
+
+        // AVOID NaN
+        qPercent=isNaN(qPercent)?0:qPercent;
+        lPercent=isNaN(lPercent)?0:lPercent;
+        aPercent=isNaN(aPercent)?0:aPercent;
+        atPercent=isNaN(atPercent)?0:atPercent;
+        ePercent=isNaN(ePercent)?0:ePercent;
+
+        // FINAL AVERAGE
+        let final=
+        (qPercent+lPercent+aPercent+atPercent+ePercent)/5;
+
+        final=+final.toFixed(2);
+
+        r.querySelector(".result").innerText=final;
+
+        r.classList.remove("pass-row","fail-row");
+
+        if(final>=75){
+            r.classList.add("pass-row");
+        }
+        else{
+            r.classList.add("fail-row");
+        }
+
+    });
+
+    if(blank){
+        showAlert("SOME INPUTS ARE BLANK");
+    }
+}
+
+</script>
+
+</body>
+</html>
